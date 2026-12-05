@@ -393,3 +393,82 @@ exports.ia_down = (x, y, arr) => {
     }
     return c;
 }
+
+// combinations / perms
+
+// return all combinations of k elements from arr
+exports.getCombinations = (arr, k) => {
+    if (k <= 0) return [[]];
+    if (k > arr.length) return [];
+
+    const result = [];
+
+    function backtrack(startIndex, current) {
+        if (current.length === k) {
+            result.push([...current]);
+            return;
+        }
+
+        for (let i = startIndex; i < arr.length; i++) {
+            current.push(arr[i]);
+            backtrack(i + 1, current);
+            current.pop();
+        }
+    }
+
+    backtrack(0, []);
+    return result;
+}
+
+// return all permutations of k elements from arr
+exports.getPermutations = (arr, k) => {
+    if (k < 0 || k > arr.length) return [];
+    if (k === 0) return [[]];
+
+    const result = [];
+    const used = new Array(arr.length).fill(false);
+
+    function backtrack(current) {
+        if (current.length === k) {
+            result.push([...current]);
+            return;
+        }
+
+        for (let i = 0; i < arr.length; i++) {
+            if (used[i]) continue;
+
+            used[i] = true;
+            current.push(arr[i]);
+            backtrack(current);
+            current.pop();
+            used[i] = false;
+        }
+    }
+
+    backtrack([]);
+    return result;
+}
+
+// return all permutations of k elements from arr with repetition
+exports.getPermsWithRepetition = (items, length) => {
+    if (length === 0) return [[]];
+    if (items.length === 0) return [];
+
+    const result = [];
+
+    function backtrack(current) {
+        if (current.length === length) {
+            result.push([...current]);
+            return;
+        }
+
+        for (const item of items) {
+            current.push(item);
+            backtrack(current);
+            current.pop();
+        }
+    }
+
+    backtrack([]);
+    return result;
+}
