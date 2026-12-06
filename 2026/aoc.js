@@ -209,6 +209,35 @@ exports.fliph = (a) => {
     return r;
 }
 
+exports.rotateGrid = (grid) => {
+    const next = []
+    for (let i = 0; i < grid[0].length; i++) {
+        next.push([])
+    }
+    for (let i = 0; i < grid.length; i++) {
+        for (let j = grid[i].length - 1; j >= 0; j--) {
+            next[i].push(grid[j][i]);
+        }
+    }
+    return next;
+}
+
+exports.flipGridH = (grid) => {
+    const next = []
+    for (let j = grid.length - 1; j >= 0; j--) {
+        next.push([...grid[j]]);
+    }
+    return next;
+}
+
+exports.flipGridV = (grid) => {
+    const next = []
+    for (let j = grid.length - 1; j >= 0; j--) {
+        next.push([...grid[j]].reverse());
+    }
+    return next;
+}
+
 
 // Sort array of numbers
 exports.sort_ints = (a) => a.sort((a, b) => a - b);
@@ -216,8 +245,8 @@ exports.sort_ints = (a) => a.sort((a, b) => a - b);
 // Denary to binary
 exports.denBin = (s) => (s >>> 0).toString(2);
 
-exports.countBase = function*(base, to=-1) {
-    upto = to < 0 ? base : to   
+exports.countBase = function* (base, to = -1) {
+    upto = to < 0 ? base : to
     for (let i = 0; i < Math.pow(base, base); i++) {
         // console.log(i)
         f = i.toString(base).padStart(base, '0').split('')
@@ -238,7 +267,7 @@ exports.intersect = (a, b) => {
     return x.filter(v => y.includes(v))
 }
 
-exports.union = (a,b) => {
+exports.union = (a, b) => {
     return [...new Set([...a, ...b])]
 }
 
@@ -294,7 +323,7 @@ exports.createMapArray = () => {
 exports.printGrid = (a) => {
     console.log()
     a.forEach(element => {
-        if (typeof element === 'string'){
+        if (typeof element === 'string') {
             console.log(element);
         } else {
             console.log(element.join(''));
@@ -331,7 +360,7 @@ exports.eqArr = (a1, a2) => {
 
 
 exports.surrounding = (x, y, grid) => {
-    const r = [[x-1, y], [x+1, y], [x, y+1], [x, y-1]]
+    const r = [[x - 1, y], [x + 1, y], [x, y + 1], [x, y - 1]]
     const s = []
     for (const [x1, y1] of r) {
         if (x1 >= 0 && x1 < grid.length && y1 >= 0 && y1 < grid[0].length) {
@@ -343,7 +372,7 @@ exports.surrounding = (x, y, grid) => {
 
 const eightDirs = [
     [-1, -1], [-1, 0], [-1, 1],
-    [0, -1],          [0, 1],
+    [0, -1], [0, 1],
     [1, -1], [1, 0], [1, 1]
 ];
 
